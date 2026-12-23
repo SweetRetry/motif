@@ -33,40 +33,11 @@ import {
 import type { FeedbackType } from "@/hooks/use-feedback";
 import { useFeedback } from "@/hooks/use-feedback";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { writeCookie } from "@/lib/cookie";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-
-const setSidebarCookie = async (value: boolean) => {
-  const store = (
-    globalThis as {
-      cookieStore?: {
-        set: (init: {
-          expires?: number;
-          name: string;
-          path: string;
-          value: string;
-        }) => Promise<void>;
-      };
-    }
-  ).cookieStore;
-  if (store) {
-    try {
-      await store.set({
-        expires: Date.now() + SIDEBAR_COOKIE_MAX_AGE * 1000,
-        name: SIDEBAR_COOKIE_NAME,
-        path: "/",
-        value: String(value),
-      });
-    } catch {
-      // oxlint-disable-next-line no-empty -- a failed cookie write leaves the state where it was
-    }
-    return;
-  }
-  // oxlint-disable-next-line no-document-cookie -- the fallback for engines without the Cookie Store API
-  document.cookie = `${SIDEBAR_COOKIE_NAME}=${value}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
-};
 
 const SIDEBAR_WIDTH = "16rem";
 const SIDEBAR_WIDTH_MOBILE = "18rem";
@@ -121,7 +92,11 @@ const SidebarProvider = ({
         _setOpen(openState);
       }
 
-      void setSidebarCookie(openState);
+      void writeCookie({
+        maxAgeSeconds: SIDEBAR_COOKIE_MAX_AGE,
+        name: SIDEBAR_COOKIE_NAME,
+        value: String(openState),
+      });
     },
     [setOpenProp, open]
   );
