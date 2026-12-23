@@ -25,7 +25,12 @@ export function Composer() {
   return (
     <div className="flex flex-wrap gap-4">
       <Attachment name="raven.jpg" src="/raven.jpg" onRemove={remove} />
-      <Attachment name="payrollz.xlsx" progress={72} />
+      <Attachment
+        name="payrollz.xlsx"
+        progress={72}
+        onCancel={cancel}
+        onRemove={remove}
+      />
       <Attachment name="report.pdf" onRemove={remove} />
     </div>
   );
@@ -40,13 +45,14 @@ export function Composer() {
 
 `status` defaults to `"uploading"` while `progress < 100` and `"ready"` otherwise.
 
-| Status      | Renders                                                                                 |
-| ----------- | --------------------------------------------------------------------------------------- |
-| `uploading` | Border progress arc (`primary`) and percentage; image previews fade toward `background` |
-| `ready`     | Glyph + filename, or bare preview; shows remove button when `onRemove` is passed        |
-| `error`     | Full border arc and filename in `text-destructive`                                      |
+| Status      | Renders                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `uploading` | Border progress arc (`primary`) and percentage; image previews fade toward `background`                        |
+| `ready`     | Glyph + filename, or bare preview; shows remove button when `onRemove` is passed                               |
+| `cancelled` | Dashed border, dimmed glyph, and struck-through filename (or faded desaturated preview), distinct from `error` |
+| `error`     | Full border arc and filename in `text-destructive`                                                             |
 
-- The remove button stays hidden while `status === "uploading"`.
+- While `status === "uploading"`, the top-right control switches to a cancel action wired to `onCancel` (falling back to `onRemove`), revealing on hover/focus on pointer devices and staying visible on touch devices.
 
 ## Glyph
 

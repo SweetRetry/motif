@@ -11,7 +11,7 @@ import type { ProviderId } from "@/components/ui/motif/provider-logo";
  */
 export type PromptAttachment = { id: string } & Omit<
   AttachmentProps,
-  "className" | "icon" | "onRemove"
+  "className" | "icon" | "onCancel" | "onRemove"
 >;
 
 /** One model the composer can be pointed at. */

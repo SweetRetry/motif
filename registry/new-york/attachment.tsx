@@ -18,7 +18,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-export type AttachmentStatus = "error" | "ready" | "uploading";
+export type AttachmentStatus = "cancelled" | "error" | "ready" | "uploading";
 
 export interface AttachmentProps {
   className?: string;
@@ -26,6 +26,7 @@ export interface AttachmentProps {
   icon?: ReactNode;
   /** Used as the label under a file attachment and for assistive tech. */
   name: string;
+  onCancel?: () => void;
   onRemove?: () => void;
   /** 0–100. Omit once the upload has finished. */
   progress?: number;
@@ -138,31 +139,27 @@ const resolveStatus = ({
   return "uploading";
 };
 
-const resolveA11y = ({
+const resolveImageAlt = ({
+  cancelled,
   failed,
   name,
-  percent,
   uploading,
 }: {
+  cancelled: boolean;
   failed: boolean;
   name: string;
-  percent: number;
   uploading: boolean;
 }) => {
   if (uploading) {
-    return {
-      "aria-busy": true,
-      "aria-label": name,
-      "aria-valuemax": 100,
-      "aria-valuemin": 0,
-      "aria-valuenow": percent,
-      role: "progressbar",
-    };
+    return "";
   }
   if (failed) {
-    return { "aria-label": name };
+    return `${name}, upload failed`;
   }
-  return {};
+  if (cancelled) {
+    return `${name}, upload cancelled`;
+  }
+  return name;
 };
 
 const AttachmentRing = ({
@@ -196,9 +193,11 @@ const AttachmentRing = ({
 );
 
 const AttachmentGlyph = ({
+  cancelled,
   children,
   name,
 }: {
+  cancelled: boolean;
   children?: ReactNode;
   name: string;
 }) => {
@@ -206,7 +205,12 @@ const AttachmentGlyph = ({
 
   if (children) {
     return (
-      <span className="shrink-0 text-muted-foreground [&_svg]:size-[28.6cqw]">
+      <span
+        className={cn(
+          "shrink-0 text-muted-foreground [&_svg]:size-[28.6cqw]",
+          cancelled && "opacity-45"
+        )}
+      >
         {children}
       </span>
     );
@@ -214,7 +218,12 @@ const AttachmentGlyph = ({
 
   return (
     // No tile behind the glyph — the icon stands on the card, at the full slot size.
-    <span className="relative grid size-[28.6cqw] shrink-0 place-items-center">
+    <span
+      className={cn(
+        "relative grid size-[28.6cqw] shrink-0 place-items-center",
+        cancelled && "opacity-45"
+      )}
+    >
       <Glyph
         className="size-[28.6cqw] fill-card stroke-muted-foreground"
         strokeWidth="1.5"
@@ -231,6 +240,8 @@ const AttachmentGlyph = ({
 };
 
 const AttachmentBody = ({
+  cancellable,
+  cancelled,
   failed,
   icon,
   image,
@@ -238,6 +249,8 @@ const AttachmentBody = ({
   percent,
   uploading,
 }: {
+  cancellable: boolean;
+  cancelled: boolean;
   failed: boolean;
   icon?: ReactNode;
   image: boolean;
@@ -249,11 +262,20 @@ const AttachmentBody = ({
   // declares it, so the padding has to sit one layer in.
   <div className="absolute inset-0 flex flex-col p-[12.5cqw]">
     <div className="flex items-start justify-between gap-2">
-      {image ? null : <AttachmentGlyph name={name}>{icon}</AttachmentGlyph>}
+      {image ? null : (
+        <AttachmentGlyph cancelled={cancelled} name={name}>
+          {icon}
+        </AttachmentGlyph>
+      )}
       {uploading ? (
         <span
+          aria-hidden="true"
           // Ratios would render 8px type at the 56px floor, so text keeps a minimum.
-          className="ml-auto pt-0.5 font-medium text-[max(10px,14.3cqw)] text-primary tabular-nums"
+          className={cn(
+            "ml-auto pt-0.5 font-medium text-[max(10px,14.3cqw)] text-primary tabular-nums transition-opacity duration-150",
+            cancellable &&
+              "opacity-0 [@media(hover:hover)]:opacity-100 [@media(hover:hover)]:group-hover/attachment:opacity-0 [@media(hover:hover)]:group-focus-within/attachment:opacity-0"
+          )}
         >
           {percent}%
         </span>
@@ -264,33 +286,43 @@ const AttachmentBody = ({
       <p
         className={cn(
           "mt-auto truncate text-[max(9px,12.5cqw)]",
-          failed ? "text-destructive" : "text-muted-foreground"
+          failed && "text-destructive",
+          cancelled && "text-muted-foreground/60 line-through",
+          !(failed || cancelled) && "text-muted-foreground"
         )}
       >
         {name}
+        {failed ? <span className="sr-only"> (upload failed)</span> : null}
+        {cancelled ? (
+          <span className="sr-only"> (upload cancelled)</span>
+        ) : null}
       </p>
     )}
   </div>
 );
 
-const AttachmentRemove = ({
+const AttachmentAction = ({
   image,
   name,
-  onRemove,
+  onAction,
+  uploading,
 }: {
   image: boolean;
   name: string;
-  onRemove: () => void;
+  onAction: () => void;
+  uploading: boolean;
 }) => (
   <button
-    aria-label={`Remove ${name}`}
+    aria-label={uploading ? `Cancel ${name}` : `Remove ${name}`}
     className={cn(
-      "absolute top-[3.6cqw] right-[3.6cqw] grid size-[30.4cqw] cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,scale] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
+      "absolute top-[3.6cqw] right-[3.6cqw] grid size-[30.4cqw] cursor-pointer place-items-center rounded-full outline-none transition-[background-color,color,opacity,scale] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
       image
         ? "bg-background/50 text-foreground/60 backdrop-blur-sm hover:bg-background/80 hover:text-foreground"
-        : "text-muted-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+        : "text-muted-foreground/40 hover:bg-foreground/10 hover:text-foreground",
+      uploading &&
+        "opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/attachment:opacity-100 [@media(hover:hover)]:group-focus-within/attachment:opacity-100"
     )}
-    onClick={onRemove}
+    onClick={onAction}
     type="button"
   >
     <X
@@ -304,6 +336,7 @@ export const Attachment = ({
   className,
   icon,
   name,
+  onCancel,
   onRemove,
   progress,
   src,
@@ -312,19 +345,31 @@ export const Attachment = ({
   const state = resolveStatus({ progress, status });
   const uploading = state === "uploading";
   const failed = state === "error";
+  const cancelled = state === "cancelled";
   const percent = clamp(progress ?? 0);
   const image = Boolean(src);
-  const removable = Boolean(onRemove) && !uploading;
+  const action = uploading ? (onCancel ?? onRemove) : onRemove;
 
   return (
     <div
-      {...resolveA11y({ failed, name, percent, uploading })}
       className={cn(
-        "@container relative size-14 shrink-0 rounded-[21.4%] border border-border bg-card",
+        "group/attachment @container relative size-14 shrink-0 rounded-[21.4%] border bg-card",
+        cancelled
+          ? "border-dashed border-muted-foreground/40"
+          : "border-border",
         className
       )}
       data-state={state}
     >
+      {uploading ? (
+        <progress
+          aria-label={`Uploading ${name}`}
+          className="sr-only"
+          max={100}
+          value={percent}
+        />
+      ) : null}
+
       {image ? (
         // The preview replaces the glyph. The wash pulls the photo towards the theme
         // background so the shared ring and percentage stay legible in either mode.
@@ -332,21 +377,27 @@ export const Attachment = ({
           {/* The name still labels the image for assistive tech. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            alt={uploading || failed ? "" : name}
-            className="size-full object-cover"
+            alt={resolveImageAlt({ cancelled, failed, name, uploading })}
+            className={cn(
+              "size-full object-cover",
+              cancelled && "opacity-50 grayscale"
+            )}
             src={src}
           />
           <span
             aria-hidden="true"
             className={cn(
               "absolute inset-0",
-              (uploading || failed) && "bg-background/60"
+              (uploading || failed) && "bg-background/60",
+              cancelled && "bg-background/50"
             )}
           />
         </span>
       ) : null}
 
       <AttachmentBody
+        cancellable={Boolean(action)}
+        cancelled={cancelled}
         failed={failed}
         icon={icon}
         image={image}
@@ -359,8 +410,13 @@ export const Attachment = ({
         <AttachmentRing failed={failed} percent={failed ? 100 : percent} />
       ) : null}
 
-      {removable && onRemove ? (
-        <AttachmentRemove image={image} name={name} onRemove={onRemove} />
+      {action ? (
+        <AttachmentAction
+          image={image}
+          name={name}
+          onAction={action}
+          uploading={uploading}
+        />
       ) : null}
     </div>
   );

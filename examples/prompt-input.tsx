@@ -39,21 +39,33 @@ const SEEDED: PromptAttachment[] = [
   { id: "assets", name: "brand-assets.zip", progress: 34 },
 ];
 
-const useUploads = (
+const startTransfer = (
+  id: string,
+  signal: AbortSignal,
   setAttachments: React.Dispatch<React.SetStateAction<PromptAttachment[]>>
 ) => {
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setAttachments((current) =>
-        current.map((file) =>
-          file.progress === undefined || file.progress >= 100
-            ? file
-            : { ...file, progress: Math.min(100, file.progress + 7) }
-        )
-      );
-    }, 200);
-    return () => window.clearInterval(timer);
-  }, [setAttachments]);
+  const timer = window.setInterval(() => {
+    setAttachments((current) =>
+      current.map((file) => {
+        if (file.id !== id || file.progress === undefined) {
+          return file;
+        }
+        const next = Math.min(100, file.progress + 7);
+        if (next >= 100) {
+          window.clearInterval(timer);
+        }
+        return { ...file, progress: next };
+      })
+    );
+  }, 200);
+
+  signal.addEventListener(
+    "abort",
+    () => {
+      window.clearInterval(timer);
+    },
+    { once: true }
+  );
 };
 
 export const PromptInputDemo = () => {
@@ -61,36 +73,72 @@ export const PromptInputDemo = () => {
   const [model, setModel] = useState(MODELS[0].id);
   const [sent, setSent] = useState<string | null>(null);
   const previews = useRef<string[]>([]);
+  const transfers = useRef(new Map<string, AbortController>());
 
-  useUploads(setAttachments);
+  useEffect(() => {
+    const active = transfers.current;
+    const urls = previews.current;
+    for (const file of SEEDED) {
+      if (file.progress === undefined || file.progress >= 100) {
+        continue;
+      }
+      const controller = new AbortController();
+      active.set(file.id, controller);
+      startTransfer(file.id, controller.signal, setAttachments);
+    }
 
-  useEffect(
-    () => () => {
-      for (const url of previews.current) {
+    return () => {
+      for (const controller of active.values()) {
+        controller.abort();
+      }
+      active.clear();
+      for (const url of urls) {
         URL.revokeObjectURL(url);
       }
-    },
-    []
-  );
+    };
+  }, []);
 
   const pick = (files: File[]) => {
-    setAttachments((current) => [
-      ...current,
-      ...files.map((file, index) => {
-        const preview = file.type.startsWith("image/")
-          ? URL.createObjectURL(file)
-          : undefined;
-        if (preview) {
-          previews.current.push(preview);
-        }
-        return {
-          id: `${file.name}-${Date.now()}-${index}`,
-          name: file.name,
-          progress: 0,
-          src: preview,
-        };
-      }),
-    ]);
+    const added = files.map((file, index) => {
+      const preview = file.type.startsWith("image/")
+        ? URL.createObjectURL(file)
+        : undefined;
+      if (preview) {
+        previews.current.push(preview);
+      }
+      return {
+        id: `${file.name}-${Date.now()}-${index}`,
+        name: file.name,
+        progress: 0,
+        src: preview,
+      };
+    });
+
+    setAttachments((current) => [...current, ...added]);
+
+    for (const file of added) {
+      const controller = new AbortController();
+      transfers.current.set(file.id, controller);
+      startTransfer(file.id, controller.signal, setAttachments);
+    }
+  };
+
+  const cancel = (id: string) => {
+    transfers.current.get(id)?.abort();
+    transfers.current.delete(id);
+    setAttachments((current) =>
+      current.map((item) =>
+        item.id === id
+          ? { ...item, progress: undefined, status: "cancelled" }
+          : item
+      )
+    );
+  };
+
+  const remove = (id: string) => {
+    transfers.current.get(id)?.abort();
+    transfers.current.delete(id);
+    setAttachments((current) => current.filter((item) => item.id !== id));
   };
 
   const answer = MODELS.find((entry) => entry.id === model)?.name ?? model;
@@ -103,11 +151,8 @@ export const PromptInputDemo = () => {
             <PromptInputAttachment
               key={id}
               {...chip}
-              onRemove={() =>
-                setAttachments((current) =>
-                  current.filter((item) => item.id !== id)
-                )
-              }
+              onCancel={() => cancel(id)}
+              onRemove={() => remove(id)}
             />
           ))}
         </PromptInputHeader>

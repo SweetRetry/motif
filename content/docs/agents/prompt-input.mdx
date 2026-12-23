@@ -82,23 +82,24 @@ Uncontrolled drafts clear on submit; pass `value` and `onValueChange` to control
 
 ## Parts
 
-| Part                    | Role                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| `PromptInput`           | Root card, draft state, and submit contract                                  |
-| `PromptInputHeader`     | Flex row above the field; renders nothing when empty                         |
-| `PromptInputTextarea`   | Auto-growing textarea with two-line floor and Enter binding                  |
-| `PromptInputEditor`     | Rich-text document field for mentions and slash commands                     |
-| `PromptInputTrigger`    | Trigger character and menu config inside `PromptInputEditor`                 |
-| `PromptInputFooter`     | Flex row below the field                                                     |
-| `PromptInputAttachment` | Animated [attachment](https://motif.sweetretry.com/docs/agents/attachment) chip |
+| Part                    | Role                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `PromptInput`           | Root card, draft state, and submit contract                                                 |
+| `PromptInputHeader`     | Flex row above the field; renders nothing when empty                                        |
+| `PromptInputTextarea`   | Auto-growing textarea with two-line floor and Enter binding                                 |
+| `PromptInputEditor`     | Rich-text document field for mentions and slash commands                                    |
+| `PromptInputTrigger`    | Trigger character and menu config inside `PromptInputEditor`                                |
+| `PromptInputFooter`     | Flex row below the field                                                                    |
+| `PromptInputAttachment` | Animated [attachment](https://motif.sweetretry.com/docs/agents/attachment) chip             |
 | `PromptInputButton`     | Platform [`button`](https://ui.shadcn.com/docs/components/button) at `size-10 rounded-full` |
-| `PromptInputAttach`     | File picker button; renders nothing without `onFiles`                        |
-| `PromptInputSubmit`     | Submit or stop button; disabled when the draft is empty                      |
-| `ModelPicker`           | Standalone model selector                                                    |
+| `PromptInputAttach`     | File picker button; renders nothing without `onFiles`                                       |
+| `PromptInputSubmit`     | Submit or stop button; disabled when the draft is empty                                     |
+| `ModelPicker`           | Standalone model selector                                                                   |
 
 - `PromptInputTextarea`, `PromptInputEditor`, `PromptInputAttach`, and `PromptInputSubmit` read root context and must sit inside `PromptInput`.
 - The field starts at two lines, grows up to `maxHeight` (`200px` default), and then scrolls.
-- <kbd>Enter</kbd> submits, <kbd>Shift</kbd>+<kbd>Enter</kbd> inserts a newline, and IME composition <kbd>Enter</kbd> is ignored.
+- <kbd>Enter</kbd> submits, <kbd>Shift</kbd>+<kbd>Enter</kbd> inserts a newline,
+  and IME composition <kbd>Enter</kbd> is ignored.
 
 ## Mentions and commands
 
@@ -172,17 +173,17 @@ Extra props pass through to the underlying `form`.
 
 ### Parts
 
-| Part                                      | Props                                                                       |
-| ----------------------------------------- | --------------------------------------------------------------------------- |
-| `PromptInputTextarea`                     | `maxHeight`, plus `textarea` props; `onKeyDown` runs before the binding     |
-| `PromptInputEditor`                       | `maxHeight`, `placeholder`, plus `div` props; `PromptInputTrigger` children |
-| `PromptInputTrigger`                      | `char`, `items`, `lineStart`, `onSelect`                                    |
-| `PromptInputAttachment`                   | `AttachmentProps` — `name`, `src`, `progress`, `status`, `icon`, `onRemove` |
-| `PromptInputAttach`                       | `onFiles`, `accept`, plus `ButtonProps`                                     |
-| `PromptInputSubmit`                       | `ButtonProps`; `className` lands on the button                              |
-| `PromptInputButton`                       | `ButtonProps` — `variant`, `size`, `sound`, `haptic`; geometry fixed        |
-| `PromptInputHeader` / `PromptInputFooter` | `div` props                                                                 |
-| `ModelPicker`                             | `models`, `value`, `defaultValue`, `onValueChange`, `className`             |
+| Part                                      | Props                                                                                   |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| `PromptInputTextarea`                     | `maxHeight`, plus `textarea` props; `onKeyDown` runs before the binding                 |
+| `PromptInputEditor`                       | `maxHeight`, `placeholder`, plus `div` props; `PromptInputTrigger` children             |
+| `PromptInputTrigger`                      | `char`, `items`, `lineStart`, `onSelect`                                                |
+| `PromptInputAttachment`                   | `AttachmentProps` — `name`, `src`, `progress`, `status`, `icon`, `onCancel`, `onRemove` |
+| `PromptInputAttach`                       | `onFiles`, `accept`, plus `ButtonProps`                                                 |
+| `PromptInputSubmit`                       | `ButtonProps`; `className` lands on the button                                          |
+| `PromptInputButton`                       | `ButtonProps` — `variant`, `size`, `sound`, `haptic`; geometry fixed                    |
+| `PromptInputHeader` / `PromptInputFooter` | `div` props                                                                             |
+| `ModelPicker`                             | `models`, `value`, `defaultValue`, `onValueChange`, `className`                         |
 
 ## Component source
 
