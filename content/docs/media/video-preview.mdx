@@ -43,15 +43,15 @@ export function Take() {
 
 ## Parts
 
-| Part                      | Role                                                                |
-| ------------------------- | ------------------------------------------------------------------- |
-| `VideoPreview`            | Root clock provider and vertical stack                              |
-| `VideoPreviewScreen`      | `<video>` frame; children render over the video                     |
-| `VideoPreviewPlayOverlay` | Centered play/pause overlay on the screen                           |
-| `VideoPreviewFilmstrip`   | Frame-strip scrubber; children render with `pointer-events-none`    |
-| `VideoPreviewPlayButton`  | Standalone play/pause button                                        |
-| `VideoPreviewTime`        | `m:ss.d` time readout                                               |
-| `useVideoPreview`         | Hook exposing `currentTime`, `duration`, and playback state         |
+| Part                      | Role                                                             |
+| ------------------------- | ---------------------------------------------------------------- |
+| `VideoPreview`            | Root clock provider and vertical stack                           |
+| `VideoPreviewScreen`      | `<video>` frame; children render over the video                  |
+| `VideoPreviewPlayOverlay` | Centered play/pause overlay on the screen                        |
+| `VideoPreviewFilmstrip`   | Frame-strip scrubber; children render with `pointer-events-none` |
+| `VideoPreviewPlayButton`  | Standalone play/pause button                                     |
+| `VideoPreviewTime`        | `m:ss.d` time readout                                            |
+| `useVideoPreview`         | Hook exposing `currentTime`, `duration`, and playback state      |
 
 - `VideoPreviewFilmstrip` seeks an off-screen `<video>` to draw frames into a `<canvas>` without requiring CORS headers; seeking still works before frames load or on unseekable files.
 - `VideoPreviewScreen` forwards `<video>` props (`muted`, `poster`, `loop`, etc.), loops by default (`loop={false}` disables), and toggles play/pause on click.

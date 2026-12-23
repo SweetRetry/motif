@@ -45,12 +45,12 @@ export function Thread({ turns }: { turns: Turn[] }) {
 }
 ```
 
-| Part                       | Role                                                               |
-| -------------------------- | ------------------------------------------------------------------ |
-| `Conversation`             | Root container managing scroll-follow state (`flex-1 min-h-0`)     |
+| Part                       | Role                                                                  |
+| -------------------------- | --------------------------------------------------------------------- |
+| `Conversation`             | Root container managing scroll-follow state (`flex-1 min-h-0`)        |
 | `ConversationContent`      | Scrolling viewport; render exactly one directly inside `Conversation` |
-| `ConversationScrollButton` | Jump-to-bottom button mounted only when scrolled away from the end |
-| `useConversation`          | Returns `{ atEnd, scrollToEnd }` for custom controls               |
+| `ConversationScrollButton` | Jump-to-bottom button mounted only when scrolled away from the end    |
+| `useConversation`          | Returns `{ atEnd, scrollToEnd }` for custom controls                  |
 
 ## Behavior & Layout
 

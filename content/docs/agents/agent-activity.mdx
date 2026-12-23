@@ -51,12 +51,12 @@ export function Run({ run }) {
 }
 ```
 
-| Part                   | Role                                                         |
-| ---------------------- | ------------------------------------------------------------ |
-| `AgentActivity`        | Root state provider for `running`, `duration`, and open state |
-| `AgentActivityHeader`  | Toggle button that expands or collapses the timeline         |
+| Part                   | Role                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `AgentActivity`        | Root state provider for `running`, `duration`, and open state                  |
+| `AgentActivityHeader`  | Toggle button that expands or collapses the timeline                           |
 | `AgentActivityTitle`   | Renders `LoadingState` while running, or `Worked for {duration}s` once stopped |
-| `AgentActivityContent` | Collapsible step container indented beneath the header       |
+| `AgentActivityContent` | Collapsible step container indented beneath the header                         |
 
 <ComponentPreview name="agent-activity">
   <AgentActivityLiveDemo />
@@ -64,14 +64,14 @@ export function Run({ run }) {
 
 ## Props
 
-| Prop           | Description                                                |
-| -------------- | ---------------------------------------------------------- |
+| Prop           | Description                                                             |
+| -------------- | ----------------------------------------------------------------------- |
 | `running`      | Shows the live loading title and auto-opens when `defaultOpen` is unset |
-| `duration`     | Elapsed seconds shown after completion (renders `Worked` if omitted) |
-| `startedAt`    | Epoch ms timestamp so remounting preserves the running clock |
-| `defaultOpen`  | Initial open state; defaults to matching `running`         |
-| `open`         | Controlled open state                                      |
-| `onOpenChange` | Called when the header is toggled                          |
+| `duration`     | Elapsed seconds shown after completion (renders `Worked` if omitted)    |
+| `startedAt`    | Epoch ms timestamp so remounting preserves the running clock            |
+| `defaultOpen`  | Initial open state; defaults to matching `running`                      |
+| `open`         | Controlled open state                                                   |
+| `onOpenChange` | Called when the header is toggled                                       |
 
 ## Behavior & Accessibility
 

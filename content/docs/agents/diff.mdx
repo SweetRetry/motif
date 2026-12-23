@@ -45,16 +45,16 @@ export function FileChange({ patch }) {
 }
 ```
 
-| Part           | Role                                                                          |
-| -------------- | ----------------------------------------------------------------------------- |
-| `Diff`         | Root frame accepting either `patch` or `before`/`after`                       |
-| `DiffHeader`   | Optional header row; renders nothing when empty                               |
-| `DiffFile`     | Displays path from `patch` `+++` header or `file` prop                        |
-| `DiffStat`     | Displays `+N −M` counts, omitting zero sides                                  |
-| `DiffContent`  | Renders diff lines with gutter numbers, markers, and inline word highlights   |
-| `useDiff`      | Returns parsed lines, counts, and path for custom subcomponents               |
-| `parsePatch`   | Standalone patch parser returning lines, counts, and path                     |
-| `compareTexts` | Standalone `before`/`after` diff helper using `jsdiff`                        |
+| Part           | Role                                                                        |
+| -------------- | --------------------------------------------------------------------------- |
+| `Diff`         | Root frame accepting either `patch` or `before`/`after`                     |
+| `DiffHeader`   | Optional header row; renders nothing when empty                             |
+| `DiffFile`     | Displays path from `patch` `+++` header or `file` prop                      |
+| `DiffStat`     | Displays `+N −M` counts, omitting zero sides                                |
+| `DiffContent`  | Renders diff lines with gutter numbers, markers, and inline word highlights |
+| `useDiff`      | Returns parsed lines, counts, and path for custom subcomponents             |
+| `parsePatch`   | Standalone patch parser returning lines, counts, and path                   |
+| `compareTexts` | Standalone `before`/`after` diff helper using `jsdiff`                      |
 
 ## Inputs
 

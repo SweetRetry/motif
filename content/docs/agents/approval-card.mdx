@@ -38,14 +38,14 @@ export function Review() {
 
 ## Props & Behavior
 
-| Prop           | Description                                                |
-| -------------- | ---------------------------------------------------------- |
-| `children`     | Action summary; inline `<code>` elements render as chips   |
-| `onApprove`    | Renders the approve button when provided                   |
+| Prop           | Description                                                              |
+| -------------- | ------------------------------------------------------------------------ |
+| `children`     | Action summary; inline `<code>` elements render as chips                 |
+| `onApprove`    | Renders the approve button when provided                                 |
 | `onReject`     | Renders the reject button when provided; receives optional reason string |
-| `approveLabel` | Custom label for the approve button                        |
-| `rejectLabel`  | Custom label for the reject button                         |
-| `submitting`   | Disables both action buttons while a decision is in flight |
+| `approveLabel` | Custom label for the approve button                                      |
+| `rejectLabel`  | Custom label for the reject button                                       |
+| `submitting`   | Disables both action buttons while a decision is in flight               |
 
 - Pressing Reject opens an inline reason input in place of the buttons; `Enter` calls `onReject(reason)` and `Escape` returns to the buttons.
 - Designed to mount under a [Tool Call](/docs/agents/tool-call) in the `approval` status and unmount once the call moves on.

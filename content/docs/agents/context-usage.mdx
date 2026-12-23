@@ -58,13 +58,13 @@ export function ContextMeter({ usage }) {
 }
 ```
 
-| Part                  | Role                                                    |
-| --------------------- | ------------------------------------------------------- |
+| Part                  | Role                                                             |
+| --------------------- | ---------------------------------------------------------------- |
 | `ContextUsage`        | Context provider taking `items`, `limit`, `nearAt`, and `colors` |
-| `ContextUsageRing`    | Circular progress meter with optional percentage label  |
-| `ContextUsageBar`     | Segmented bar sized against `limit` with free space as track |
-| `ContextUsageLegend`  | Item list with color swatches and formatted token counts |
-| `ContextUsageSummary` | Displays used/limit tokens, percentage, and remaining count |
+| `ContextUsageRing`    | Circular progress meter with optional percentage label           |
+| `ContextUsageBar`     | Segmented bar sized against `limit` with free space as track     |
+| `ContextUsageLegend`  | Item list with color swatches and formatted token counts         |
+| `ContextUsageSummary` | Displays used/limit tokens, percentage, and remaining count      |
 
 <ComponentPreview name="context-usage" align="start">
   <ContextUsagePanelDemo />
@@ -89,14 +89,14 @@ const CompactButton = () => {
 };
 ```
 
-| Field          | Value                                        |
-| -------------- | -------------------------------------------- |
-| `used`         | Total tokens in `items`                      |
-| `limit`        | Window token limit                           |
-| `remaining`    | Tokens remaining, clamped at `0`             |
-| `percent`      | Unrounded `used / limit` (`0–100+`)          |
-| `tone`         | `"ok"`, `"near"`, or `"full"`                |
-| `formatTokens` | Active token formatter                       |
+| Field          | Value                               |
+| -------------- | ----------------------------------- |
+| `used`         | Total tokens in `items`             |
+| `limit`        | Window token limit                  |
+| `remaining`    | Tokens remaining, clamped at `0`    |
+| `percent`      | Unrounded `used / limit` (`0–100+`) |
+| `tone`         | `"ok"`, `"near"`, or `"full"`       |
+| `formatTokens` | Active token formatter              |
 
 ## Formatting & Accessibility
 

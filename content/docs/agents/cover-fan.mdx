@@ -50,20 +50,20 @@ Card width, pitch, drift, radius, and title size scale proportionally via CSS co
 
 <CoverFanCompactDemo />
 
-| Ratio                                 | Reference (`200 × 267`) | Effect                                                |
-| ------------------------------------- | ----------------------- | ----------------------------------------------------- |
-| `0.76` pitch                          | `152px`                 | Horizontal step per card                              |
-| `0.067 / 0.127 / 0.015 / 0.052` drift | `18 / 34 / 4 / 14px`    | Repeating vertical offset                             |
-| `2.5°` tilt                           | `±3.75°` (4 cards)      | Rotation scaling with distance from center            |
-| `0.067` lift                          | `18px`                  | Vertical rise and `1.06` scale on hover/focus         |
+| Ratio                                 | Reference (`200 × 267`) | Effect                                        |
+| ------------------------------------- | ----------------------- | --------------------------------------------- |
+| `0.76` pitch                          | `152px`                 | Horizontal step per card                      |
+| `0.067 / 0.127 / 0.015 / 0.052` drift | `18 / 34 / 4 / 14px`    | Repeating vertical offset                     |
+| `2.5°` tilt                           | `±3.75°` (4 cards)      | Rotation scaling with distance from center    |
+| `0.067` lift                          | `18px`                  | Vertical rise and `1.06` scale on hover/focus |
 
 ## States
 
-| State          | Behavior                                                                 |
-| -------------- | ------------------------------------------------------------------------ |
-| Rest           | Overlapping fan left to right                                            |
+| State          | Behavior                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Rest           | Overlapping fan left to right                                                                       |
 | Lifted         | Hover/focus raises card `0.067` of height, resets tilt to `0°`, scales `1.06`, and raises `z-index` |
-| Keyboard focus | Lifted state plus a visible focus ring                                   |
+| Keyboard focus | Lifted state plus a visible focus ring                                                              |
 
 - One shared index drives both hover and focus; CSS transitions are disabled under `prefers-reduced-motion`.
 

@@ -47,11 +47,11 @@ export function Turn({ turn }: { turn: Turn }) {
 
 ## Roles & Behavior
 
-| `from`        | Root alignment | `MessageContent` styling                  |
-| ------------- | -------------- | ----------------------------------------- |
+| `from`        | Root alignment | `MessageContent` styling                               |
+| ------------- | -------------- | ------------------------------------------------------ |
 | `"user"`      | Row reversed   | `bg-muted` bubble, `max-w-[85%]`, preserves whitespace |
-| `"assistant"` | Row as written | Full width, no fill                       |
-| `"system"`    | Centered       | Muted, centered                           |
+| `"assistant"` | Row as written | Full width, no fill                                    |
+| `"system"`    | Centered       | Muted, centered                                        |
 
 - Custom `from` values are supported via the `data-from` attribute on `Message`.
 - `MessageActions` uses CSS `:hover` and `:focus-within` for reveal so keyboard focus and touch taps work without JS hover detection.

@@ -30,9 +30,9 @@ The `<svg>` scales to its container width and derives its color from `currentCol
 
 ## States
 
-| `active` | Renders                                       |
-| -------- | --------------------------------------------- |
-| `false`  | Dimmed idle line at quarter opacity           |
+| `active` | Renders                                         |
+| -------- | ----------------------------------------------- |
+| `false`  | Dimmed idle line at quarter opacity             |
 | `true`   | Repeated lit pulse travelling from start to end |
 
 ## Geometry
@@ -50,13 +50,13 @@ Pass `d` and `viewBox` together so the mask and halo travel match the path; `d` 
 
 ## Props
 
-| Prop          | Default | Description                                                  |
-| ------------- | ------- | ------------------------------------------------------------ |
-| `duration`    | `1400`  | Duration of one pass in milliseconds                         |
-| `rest`        | `0.28`  | Fraction of the cycle parked between passes (`0` streams)    |
-| `streak`      | `0.2`   | Pulse length as a fraction of `viewBox` width                |
-| `strokeWidth` | `3.5`   | Lit stroke width in user units (halo is `2x`)                |
-| `glow`        | `2.5`   | Halo blur radius in user units (`0` disables the halo)       |
+| Prop          | Default | Description                                               |
+| ------------- | ------- | --------------------------------------------------------- |
+| `duration`    | `1400`  | Duration of one pass in milliseconds                      |
+| `rest`        | `0.28`  | Fraction of the cycle parked between passes (`0` streams) |
+| `streak`      | `0.2`   | Pulse length as a fraction of `viewBox` width             |
+| `strokeWidth` | `3.5`   | Lit stroke width in user units (halo is `2x`)             |
+| `glow`        | `2.5`   | Halo blur radius in user units (`0` disables the halo)    |
 
 ## CSS variables
 

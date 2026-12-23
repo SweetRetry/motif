@@ -73,10 +73,10 @@ export function Transcript() {
 
 Both focus hooks return a motion value so scrolling updates styles without re-rendering React.
 
-| Mode     | Hook                                           | Reading line                                                                     |
-| -------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| Item     | `useMessageFocus(scroller, nodes, { offset })` | Interpolates between neighbouring item centres relative to `offset` (`0`–`1`)    |
-| Progress | `useScrollProgress(scroller, { count })`       | Maps total scrolled distance across `count` ticks                                |
+| Mode     | Hook                                           | Reading line                                                                  |
+| -------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| Item     | `useMessageFocus(scroller, nodes, { offset })` | Interpolates between neighbouring item centres relative to `offset` (`0`–`1`) |
+| Progress | `useScrollProgress(scroller, { count })`       | Maps total scrolled distance across `count` ticks                             |
 
 `offset` sets the reading line inside the viewport (`0` top, `0.5` center, `1` bottom); scroll ends are anchored so the first and last ticks remain reachable.
 
